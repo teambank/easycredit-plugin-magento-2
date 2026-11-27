@@ -16,7 +16,7 @@
 
 "easycredit-playwright-payment@github:netzkollektiv/easycredit-playwright-payment":
   version "1.0.0"
-  resolved "https://codeload.github.com/netzkollektiv/easycredit-playwright-payment/tar.gz/ce6bc27bb2e58464d0e31772b677aaea7b87218d"
+  resolved "https://codeload.github.com/netzkollektiv/easycredit-playwright-payment/tar.gz/637e6d6f2019b694f8c98d1c13cb7d02cc822dbb"
 
 fsevents@2.3.2:
   version "2.3.2"
