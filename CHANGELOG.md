@@ -3,6 +3,7 @@
 ## v3.0.3
 
 - Express-Checkout: behebt fehlerhafte Adressdarstellung, die durch die Übernahme von API-Gender-Werten in das Magento-Anrede-Feld verursacht wurde
+- Barrierefreiheit: das Zahlungsart-Radio heißt jetzt `payment[method]`, damit die Tastaturnavigation zwischen den Zahlungsarten funktioniert
 
 ## v3.0.2
 
