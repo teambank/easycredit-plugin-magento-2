@@ -2,6 +2,7 @@
 # Composer auth (Magento Marketplace / GitHub); keep local only
 .devcontainer/auth.json
 .vscode
+.cursor/
 node_modules/
 /test-results/
 /playwright-report/
