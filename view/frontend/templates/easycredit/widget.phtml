@@ -6,5 +6,11 @@
 if (!$block->getApiKey() || $block->getAmount() === 0) {
     return;
 }
+$fragment = '<easycredit-widget'
+    . ' payment-types="' . $block->escapeHtmlAttr(implode(',', $block->getPaymentHelper()->getAvailableMethodTypes())) . '"'
+    . ' webshop-id="' . $block->escapeHtmlAttr($block->getApiKey()) . '"'
+    . ' amount="' . $block->escapeHtmlAttr((string) $block->getAmount()) . '"'
+    . ($block->getAdditionalAttributes() ? ' ' . $block->getAdditionalAttributes() : '')
+    . '></easycredit-widget>';
 ?>
-<easycredit-widget payment-types="<?= implode(',', $block->getPaymentHelper()->getAvailableMethodTypes()); ?>" webshop-id="<?php echo $block->escapeHtml($block->getApiKey()); ?>" amount="<?php echo $block->getAmount(); ?>" <?= $block->getAdditionalAttributes(); ?>></easycredit-widget>
+<?= /* @noEscape */ $block->getWebComponents()->render($fragment); ?>

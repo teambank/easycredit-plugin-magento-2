@@ -1,19 +1,35 @@
-<?php if (
+<?php
+
+/**
+ * @var \Netzkollektiv\EasyCredit\Block\Ui\ExpressButton $block
+ */
+if (
     ($block->getConfigValue('marketing/express/express_enabled') && $block->getIsInCatalogProduct()) ||
     ($block->getConfigValue('marketing/express/express_cart_enabled') &&
         ($block->getIsShoppingCart() || (!$block->getIsShoppingCart() && !$block->getIsInCatalogProduct()))
     )
-) : ?>
-    <easycredit-express-button 
-        payment-types="<?= implode(',', $block->getPaymentHelper()->getAvailableMethodTypes()); ?>" 
-        webshop-id="<?= /* @noEscape */ $block->getConfigValue('credentials/api_key'); ?>" 
-        amount="<?= /* @noEscape */ $block->getAmount(); ?>" 
-        full-width="true" 
-        data-mage-init='{
+) :
+    $fragment = '<easycredit-express-button'
+        . ' payment-types="' . $block->escapeHtmlAttr(implode(',', $block->getPaymentHelper()->getAvailableMethodTypes())) . '"'
+        . ' webshop-id="' . $block->escapeHtmlAttr((string) $block->getConfigValue('credentials/api_key')) . '"'
+        . ' amount="' . $block->escapeHtmlAttr((string) $block->getAmount()) . '"'
+        . ' full-width="true"'
+        . '></easycredit-express-button>';
+
+    // The quote and store data stay in the shop. They are added after prerendering.
+    $mageInit = 'data-mage-init=\'{
         "Netzkollektiv_EasyCredit/js/view/express": {
-            "storeCode": "<?= /* @noEscape */ $block->getStoreCode(); ?>",
-            "quoteId": "<?= /* @noEscape */ $block->getQuoteId(); ?>",
-            "isInCatalogProduct": "<?= /* @noEscape */ $block->getIsInCatalogProduct(); ?>",
-            "isShoppingCart": "<?= /* @noEscape */ $block->getIsShoppingCart(); ?>"
-        }}'></easycredit-express-button>
+            "storeCode": "' . $block->escapeJs($block->getStoreCode()) . '",
+            "quoteId": "' . $block->escapeJs((string) $block->getQuoteId()) . '",
+            "isInCatalogProduct": "' . $block->escapeJs((string) $block->getIsInCatalogProduct()) . '",
+            "isShoppingCart": "' . $block->escapeJs((string) $block->getIsShoppingCart()) . '"
+        }}\'';
+
+    $webComponents = $block->getWebComponents();
+    ?>
+    <?= /* @noEscape */ $webComponents->addAttributes(
+        $webComponents->render($fragment),
+        'easycredit-express-button',
+        $mageInit
+    ); ?>
 <?php endif; ?>

@@ -13,6 +13,7 @@ use Magento\Framework\View\Element\Template;
 use Magento\Framework\View\Element\Template\Context;
 use Magento\Store\Model\ScopeInterface;
 use Netzkollektiv\EasyCredit\Helper\Payment as PaymentHelper;
+use Netzkollektiv\EasyCredit\ViewModel\WebComponents;
 
 class Widget extends Template
 {
@@ -31,15 +32,22 @@ class Widget extends Template
      */
     protected $paymentHelper;
 
+    /**
+     * @var WebComponents
+     */
+    protected $webComponents;
+
     public function __construct(
         Context $context,
         CheckoutSession $checkoutSession,
         PaymentHelper $paymentHelper,
+        WebComponents $webComponents,
         array $data = []
     ) {
         $this->checkoutSession = $checkoutSession;
         $this->scopeConfig = $context->getScopeConfig();
         $this->paymentHelper = $paymentHelper;
+        $this->webComponents = $webComponents;
 
         parent::__construct($context, $data);
     }
@@ -85,5 +93,10 @@ class Widget extends Template
     public function getPaymentHelper()
     {
         return $this->paymentHelper;
+    }
+
+    public function getWebComponents(): WebComponents
+    {
+        return $this->webComponents;
     }
 }

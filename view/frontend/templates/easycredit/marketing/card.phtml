@@ -1,1 +1,12 @@
-<easycredit-box-listing src="<?= $this->getConfigValue('card/card_src') ? $this->getBaseUrlMedia() . $this->getConfigValue('card/card_src') : ''; ?>" position="<?php echo $this->getConfigValue('card/card_position'); ?>"></easycredit-box-listing>
+<?php
+
+/**
+ * @var \Netzkollektiv\EasyCredit\Block\Marketing $block
+ */
+$src = $block->getConfigValue('card/card_src') ? $block->getBaseUrlMedia() . $block->getConfigValue('card/card_src') : '';
+$fragment = '<easycredit-box-listing'
+    . ' src="' . $block->escapeHtmlAttr($src) . '"'
+    . ' position="' . $block->escapeHtmlAttr((string) $block->getConfigValue('card/card_position')) . '"'
+    . '></easycredit-box-listing>';
+?>
+<?= /* @noEscape */ $block->getWebComponents()->render($fragment); ?>

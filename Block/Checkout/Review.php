@@ -22,6 +22,7 @@ use Magento\Quote\Model\Quote\Address\Rate;
 use Magento\Store\Model\ScopeInterface;
 use Magento\Tax\Helper\Data as TaxHelper;
 use Netzkollektiv\EasyCredit\Helper\Payment as PaymentHelper;
+use Netzkollektiv\EasyCredit\ViewModel\WebComponents;
 
 /**
  * @method setPlaceOrderUrl(string $url)
@@ -61,6 +62,8 @@ class Review extends Template
 
     private PaymentHelper $paymentHelper;
 
+    private WebComponents $webComponents;
+
     /**
      * @param mixed $taxHelper
      */
@@ -70,8 +73,10 @@ class Review extends Template
         Config $addressConfig,
         PriceCurrencyInterface $priceCurrency,
         PaymentHelper $paymentHelper,
+        WebComponents $webComponents,
         array $data = []
     ) {
+        $this->webComponents = $webComponents;
         $this->priceCurrency = $priceCurrency;
         $this->taxHelper = $taxHelper;
         $this->addressConfig = $addressConfig;
@@ -342,5 +347,10 @@ class Review extends Template
         } catch (\JsonException $jsonException) {
             return null;
         }
+    }
+
+    public function getWebComponents(): WebComponents
+    {
+        return $this->webComponents;
     }
 }

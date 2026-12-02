@@ -11,6 +11,7 @@ use Magento\Backend\Block\Template;
 use Magento\Backend\Block\Template\Context;
 use Magento\Backend\Model\Auth\Session as AdminSession;
 use Magento\Integration\Model\Oauth\TokenFactory;
+use Netzkollektiv\EasyCredit\ViewModel\WebComponents;
 
 class Config extends Template
 {
@@ -18,12 +19,16 @@ class Config extends Template
 
     private AdminSession $adminSession;
 
+    private WebComponents $webComponents;
+
     public function __construct(
         Context $context,
         TokenFactory $tokenFactory,
         AdminSession $adminSession,
+        WebComponents $webComponents,
         array $data = []
     ) {
+        $this->webComponents = $webComponents;
         $this->tokenFactory = $tokenFactory;
         $this->adminSession = $adminSession;
         parent::__construct($context, $data);
@@ -59,5 +64,10 @@ class Config extends Template
                 ],
             ]
         );
+    }
+
+    public function getComponentsUrl(): string
+    {
+        return $this->webComponents->getComponentsUrl();
     }
 }

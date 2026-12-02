@@ -1,4 +1,4 @@
 <script>
 window.ratenkaufbyeasycreditOrderManagementConfig = <?php echo /* @noEscape */ $block->getConfig(); ?>;
 </script>
-<script type="module" src="https://ratenkauf.easycredit.de/api/resource/webcomponents/v3/easycredit-components/easycredit-components.esm.js"></script>
+<script type="module" src="<?= $block->escapeUrl($block->getComponentsUrl()); ?>"></script>

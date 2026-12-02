@@ -1,5 +1,12 @@
 # Changelog
 
+## v3.1.0
+
+- die easyCredit-Web-Komponenten (Widget, Express-Button, Marketing-Komponenten, Bestellübersicht im Express-Checkout) werden serverseitig über den easyCredit-Prerender-Dienst vorgerendert (Declarative Shadow DOM) und sind damit ohne Warten auf JavaScript sichtbar
+- das Widget auf der Produktdetailseite wird serverseitig ausgegeben, statt per JavaScript erzeugt zu werden
+- ist der Prerender-Dienst nicht erreichbar, werden die Komponenten wie bisher im Browser gerendert (max. 1 Sekunde Wartezeit pro Seitenaufruf, Ergebnisse werden 1 Stunde gecacht)
+- die URLs des Prerender-Dienstes und der Web-Komponenten können über die Umgebungsvariablen `EASYCREDIT_PRERENDER_URL` und `EASYCREDIT_COMPONENTS_URL` überschrieben werden
+
 ## v3.0.3
 
 - Express-Checkout: behebt fehlerhafte Adressdarstellung, die durch die Übernahme von API-Gender-Werten in das Magento-Anrede-Feld verursacht wurde

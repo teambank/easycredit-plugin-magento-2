@@ -2,30 +2,58 @@
 
 /**
  * @var \Netzkollektiv\EasyCredit\Block\Ui\Widget $block
+ * @var \Netzkollektiv\EasyCredit\ViewModel\ProductPrice|null $productPrice
  */
 if (!$block->getApiKey()) {
     return;
 }
+$paymentTypes = implode(',', $block->getPaymentHelper()->getAvailableMethodTypes());
+$productPrice = $block->getData('product_price');
+$amount = $productPrice ? $productPrice->getFinalPrice() : null;
 ?>
+<?php if ($amount !== null) : ?>
+<div id="easycredit-product-widget" hidden>
+    <?= /* @noEscape */ $block->getWebComponents()->render(
+        '<easycredit-widget'
+        . ' payment-types="' . $block->escapeHtmlAttr($paymentTypes) . '"'
+        . ' webshop-id="' . $block->escapeHtmlAttr($block->getApiKey()) . '"'
+        . ' amount="' . $block->escapeHtmlAttr((string) $amount) . '"'
+        . '></easycredit-widget>'
+    ); ?>
+</div>
+<?php endif; ?>
 <script>
     require([
         "jquery",
         "domReady!",
     ], function($) {
         $(function() {
+            // The server-rendered widget is used for the first price box.
+            var prerendered = $('#easycredit-product-widget easycredit-widget').first();
+
             $('.product-info-main .price-box').each(function() {
                 var me = this;
-                var amount = function() {
-                    return $(me).find('*[data-price-type="finalPrice"]').data('price-amount');
-                }();
+                if ($(me).find('easycredit-widget').length) {
+                    return;
+                }
 
-                var widget = $(['<easycredit-widget',
-                    'payment-types="<?= implode(',', $block->getPaymentHelper()->getAvailableMethodTypes()); ?>""',
-                    'webshop-id="<?= $block->escapeHtml($block->getApiKey()); ?>"',
-                    'amount="' + amount + '"',
-                    '/>'
-                ].join(' '));
-                $(this).append(widget);
+                var widget;
+                if (prerendered.length) {
+                    widget = prerendered;
+                    prerendered = $();
+                } else {
+                    var amount = function() {
+                        return $(me).find('*[data-price-type="finalPrice"]').data('price-amount');
+                    }();
+
+                    widget = $(['<easycredit-widget',
+                        'payment-types="<?= $block->escapeJs($block->escapeHtmlAttr($paymentTypes)); ?>"',
+                        'webshop-id="<?= $block->escapeJs($block->escapeHtmlAttr($block->getApiKey())); ?>"',
+                        'amount="' + amount + '"',
+                        '/>'
+                    ].join(' '));
+                }
+                $(me).append(widget);
 
                 var priceType = 'finalPrice';
                 var priceBoxSelector = '.price-box';
@@ -34,6 +62,8 @@ if (!$block->getApiKey()) {
                     widget.get(0).setAttribute('amount', data[priceType].amount);
                 });
             });
+
+            $('#easycredit-product-widget').remove();
         });
     });
 </script>

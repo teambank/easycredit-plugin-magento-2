@@ -41,8 +41,17 @@
             <div class="box box-easycredit-payment-method">
                 <strong class="box-title"><span><?php echo $block->escapeHtml(__('Payment Method')); ?></span></strong>
                 <div class="box-content">
-                    <easycredit-checkout-label payment-type="<?= $block->getPaymentHelper()->getTypeByMethod($block->getPaymentMethod()::CODE); ?>"></easycredit-checkout-label>
-                    <easycredit-checkout payment-type="<?= $block->getPaymentHelper()->getTypeByMethod($block->getPaymentMethod()::CODE); ?>" payment-plan=" <?php echo $block->escapeHtml($block->getPaymentPlan()); ?>"></easycredit-checkout>
+                    <?php
+                    $paymentType = $block->escapeHtmlAttr((string) $block->getPaymentHelper()->getTypeByMethod($block->getPaymentMethod()::CODE));
+                    $webComponents = $block->getWebComponents();
+                    echo /* @noEscape */ $webComponents->render(
+                        '<easycredit-checkout-label payment-type="' . $paymentType . '"></easycredit-checkout-label>'
+                    );
+                    echo /* @noEscape */ $webComponents->render(
+                        '<easycredit-checkout payment-type="' . $paymentType . '"'
+                        . ' payment-plan="' . $block->escapeHtmlAttr((string) $block->getPaymentPlan()) . '"></easycredit-checkout>'
+                    );
+                    ?>
                 </div>
             </div>
             <div class="box box-order-shipping-method">

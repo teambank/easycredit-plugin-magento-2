@@ -1,1 +1,11 @@
-<easycredit-box-flash is-open="false" src="<?= $this->getConfigValue('flashbox/flashbox_src') ? $this->getBaseUrlMedia() . $this->getConfigValue('flashbox/flashbox_src') : ''; ?>"></easycredit-box-flash>
+<?php
+
+/**
+ * @var \Netzkollektiv\EasyCredit\Block\Marketing $block
+ */
+$src = $block->getConfigValue('flashbox/flashbox_src') ? $block->getBaseUrlMedia() . $block->getConfigValue('flashbox/flashbox_src') : '';
+$fragment = '<easycredit-box-flash is-open="false"'
+    . ' src="' . $block->escapeHtmlAttr($src) . '"'
+    . '></easycredit-box-flash>';
+?>
+<?= /* @noEscape */ $block->getWebComponents()->render($fragment); ?>

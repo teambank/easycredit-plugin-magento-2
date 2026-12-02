@@ -2,7 +2,11 @@
 <page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" layout="1column" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
     <body>
         <referenceBlock name="head.additional">
-            <block class="Magento\Framework\View\Element\Template" name="easycredit-ratenkauf-components" template="Netzkollektiv_EasyCredit::head/components.phtml" />
+            <block class="Magento\Framework\View\Element\Template" name="easycredit-ratenkauf-components" template="Netzkollektiv_EasyCredit::head/components.phtml">
+                <arguments>
+                    <argument name="web_components" xsi:type="object">Netzkollektiv\EasyCredit\ViewModel\WebComponents</argument>
+                </arguments>
+            </block>
         </referenceBlock>
         <referenceContainer name="before.body.end">
             <block class="Netzkollektiv\EasyCredit\Block\Marketing"

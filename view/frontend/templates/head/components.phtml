@@ -1,4 +1,9 @@
 <?php
-$baseUrl = 'https://ratenkauf.easycredit.de/api/resource/webcomponents/v3';
+
+/**
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \Netzkollektiv\EasyCredit\ViewModel\WebComponents $webComponents
+ */
+$webComponents = $block->getData('web_components');
 ?>
-<script type="module" src="<?= $baseUrl; ?>/easycredit-components/easycredit-components.esm.js"></script>
+<script type="module" src="<?= $block->escapeUrl($webComponents->getComponentsUrl()); ?>"></script>

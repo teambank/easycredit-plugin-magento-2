@@ -12,6 +12,7 @@ use Magento\Checkout\Model\Session as CheckoutSession;
 use Magento\Framework\View\Element\Template\Context;
 use Magento\Quote\Model\QuoteIdMaskFactory;
 use Netzkollektiv\EasyCredit\Helper\Payment as PaymentHelper;
+use Netzkollektiv\EasyCredit\ViewModel\WebComponents;
 
 class ExpressButton extends Widget implements ShortcutInterface
 {
@@ -24,11 +25,12 @@ class ExpressButton extends Widget implements ShortcutInterface
         CheckoutSession $checkoutSession,
         QuoteIdMaskFactory $quoteIdMaskFactory,
         PaymentHelper $paymentHelper,
+        WebComponents $webComponents,
         array $data = []
     ) {
         $this->quoteIdMaskFactory = $quoteIdMaskFactory;
 
-        parent::__construct($context, $checkoutSession, $paymentHelper, $data);
+        parent::__construct($context, $checkoutSession, $paymentHelper, $webComponents, $data);
     }
 
     public function getAlias()

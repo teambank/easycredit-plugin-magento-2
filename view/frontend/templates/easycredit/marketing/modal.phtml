@@ -1,1 +1,14 @@
-<easycredit-box-modal src="<?= $this->getConfigValue('modal/modal_src') ? $this->getBaseUrlMedia() . $this->getConfigValue('modal/modal_src') : ''; ?>" is-open="false" delay="<?php echo $this->getConfigValue('modal/modal_delay') * 1000; ?>" snooze-for="<?php echo $this->getConfigValue('modal/modal_snooze_for'); ?>"></easycredit-box-modal>
+<?php
+
+/**
+ * @var \Netzkollektiv\EasyCredit\Block\Marketing $block
+ */
+$src = $block->getConfigValue('modal/modal_src') ? $block->getBaseUrlMedia() . $block->getConfigValue('modal/modal_src') : '';
+$fragment = '<easycredit-box-modal'
+    . ' src="' . $block->escapeHtmlAttr($src) . '"'
+    . ' is-open="false"'
+    . ' delay="' . $block->escapeHtmlAttr((string) ((float) $block->getConfigValue('modal/modal_delay') * 1000)) . '"'
+    . ' snooze-for="' . $block->escapeHtmlAttr((string) $block->getConfigValue('modal/modal_snooze_for')) . '"'
+    . '></easycredit-box-modal>';
+?>
+<?= /* @noEscape */ $block->getWebComponents()->render($fragment); ?>
